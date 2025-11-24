@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Facts - Premium Edition</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5246796901891799"
+    crossorigin="anonymous"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+      background-size: 400% 400%;
+      animation: cosmicShift 20s ease infinite;
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #e0e0e0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 191, 255, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes cosmicShift {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: clamp(32px, 8vw, 56px);
+      margin-bottom: 50px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      position: relative;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #00d4ff 0%, #0099ff 25%, #6a00ff 50%, #ff006e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      animation: gradientFlow 8s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+
+      0%,
+      100% {
+        filter: hue-rotate(0deg);
+      }
+
+      50% {
+        filter: hue-rotate(20deg);
+      }
+    }
+
+    .section-label {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #00d4ff;
+      margin-bottom: 12px;
+      margin-top: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #00d4ff;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #00d4ff;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        box-shadow: 0 0 15px #00d4ff;
+      }
+
+      50% {
+        opacity: 0.5;
+        box-shadow: 0 0 25px #00d4ff;
+      }
+    }
+
+    .fact-box {
+      background: linear-gradient(135deg, rgba(15, 12, 41, 0.6), rgba(48, 43, 99, 0.4));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 212, 255, 0.15);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1),
+        0 0 60px rgba(0, 212, 255, 0.05);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      line-height: 1.8;
+      font-size: clamp(14px, 2.5vw, 16px);
+    }
+
+    .fact-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent 30%, rgba(0, 212, 255, 0.1) 50%, transparent 70%);
+      transform: rotate(45deg);
+      transition: all 0.6s;
+      pointer-events: none;
+    }
+
+    .fact-box::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.5), transparent);
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+
+    .fact-box:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0, 212, 255, 0.4);
+      background: linear-gradient(135deg, rgba(15, 12, 41, 0.8), rgba(48, 43, 99, 0.6));
+      box-shadow:
+        0 20px 50px rgba(0, 212, 255, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        0 0 80px rgba(0, 212, 255, 0.1);
+    }
+
+    .fact-box:hover::after {
+      opacity: 1;
+    }
+
+    .today-fact {
+      background: linear-gradient(135deg, rgba(106, 0, 255, 0.15), rgba(0, 212, 255, 0.1));
+      border: 1.5px solid rgba(106, 0, 255, 0.4);
+      box-shadow:
+        0 8px 32px rgba(106, 0, 255, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1),
+        0 0 60px rgba(106, 0, 255, 0.1);
+      font-size: clamp(18px, 3vw, 20px);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .today-fact:hover {
+      background: linear-gradient(135deg, rgba(106, 0, 255, 0.25), rgba(0, 212, 255, 0.15));
+      border-color: rgba(106, 0, 255, 0.6);
+      box-shadow:
+        0 20px 50px rgba(106, 0, 255, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        0 0 100px rgba(106, 0, 255, 0.15);
+    }
+
+    .today-fact::before {
+      background: linear-gradient(45deg, transparent 30%, rgba(106, 0, 255, 0.15) 50%, transparent 70%);
+    }
+
+    .random-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .random-fact-item {
+      position: relative;
+    }
+
+    .random-fact-item .fact-box {
+      height: 100%;
+    }
+
+    .random-fact-item::before {
+      content: attr(data-index);
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 32px;
+      font-weight: 900;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Loading skeleton animation */
+    @keyframes skeletonLoad {
+
+      0%,
+      100% {
+        background-position: 200% center;
+      }
+
+      50% {
+        background-position: -200% center;
+      }
+    }
+
+    .fact-box:has(> :empty) {
+      animation: skeletonLoad 1.5s infinite;
+      background: linear-gradient(90deg,
+          rgba(0, 212, 255, 0.1) 0%,
+          rgba(106, 0, 255, 0.1) 50%,
+          rgba(0, 212, 255, 0.1) 100%);
+      background-size: 200% center;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        padding: 30px 16px;
+      }
+
+      h1 {
+        margin-bottom: 35px;
+      }
+
+      .fact-box {
+        padding: 24px;
+        margin-bottom: 18px;
+        border-radius: 18px;
+      }
+
+      .random-facts-grid {
+        gap: 18px;
+      }
+
+      .section-label {
+        margin-top: 35px;
+        margin-bottom: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .container {
+        padding: 0;
+      }
+
+      h1 {
+        font-size: 28px;
+        margin-bottom: 25px;
+      }
+
+      .fact-box {
+        padding: 20px;
+        font-size: 14px;
+        border-radius: 16px;
+      }
+
+      .today-fact {
+        font-size: 16px;
+      }
+
+      .section-label {
+        font-size: 12px;
+        margin-top: 30px;
+      }
+
+      .random-facts-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(48, 43, 99, 0.3);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00d4ff, #6a00ff);
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #00e5ff, #8000ff);
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.5);
+    }
+
+    /* Text selection styling */
+    ::selection {
+      background: linear-gradient(135deg, #00d4ff, #6a00ff);
+      color: #fff;
+    }
+
+    /* Fade-in animation for content */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fact-box {
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    #todayFact {
+      animation-delay: 0.2s;
+    }
+
+    #fact1 {
+      animation-delay: 0.4s;
+    }
+
+    #fact2 {
+      animation-delay: 0.6s;
+    }
+
+    #fact3 {
+      animation-delay: 0.8s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1><span>✨ Daily Facts</span></h1>
+
+    <!-- Top Banner Ad -->
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5246796901891799" data-ad-slot="1234567890"
+      data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+
+    <div class="section-label">Today's Highlight</div>
+    <div id="todayFact" class="fact-box today-fact">
+      Loading today's fact...
+    </div>
+
+    <!-- Mid-Content Ad -->
+    <ins class="adsbygoogle" style="display:block; margin: 40px 0;" data-ad-client="ca-pub-5246796901891799"
+      data-ad-slot="0987654321" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+
+    <div class="section-label">Discover More</div>
+    <div class="random-facts-grid">
+      <div class="random-fact-item" data-index="01">
+        <div id="fact1" class="fact-box">Loading...</div>
+      </div>
+      <div class="random-fact-item" data-index="02">
+        <div id="fact2" class="fact-box">Loading...</div>
+      </div>
+      <div class="random-fact-item" data-index="03">
+        <div id="fact3" class="fact-box">Loading...</div>
+      </div>
+    </div>
+
+    <!-- Bottom Ad -->
+    <ins class="adsbygoogle" style="display:block; margin-top: 40px;" data-ad-client="ca-pub-5246796901891799"
+      data-ad-slot="1122334455" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+
+  <script>
+    const TODAY_API = "https://uselessfacts.jsph.pl/api/v2/facts/today";
+    const RANDOM_API = "https://uselessfacts.jsph.pl/api/v2/facts/random";
+
+    async function loadTodayFact() {
+      try {
+        const res = await fetch(TODAY_API);
+        const data = await res.json();
+        document.getElementById("todayFact").innerText = data.text;
+      } catch (error) {
+        document.getElementById("todayFact").innerText = "Failed to load today's fact. Please try again later.";
+        console.error("Error loading today's fact:", error);
+      }
+    }
+
+    async function loadRandomFacts() {
+      const randomFacts = [];
+      const factIds = ['fact1', 'fact2', 'fact3'];
+
+      try {
+        for (let i = 0; i < 3; i++) {
+          const res = await fetch(RANDOM_API);
+          const data = await res.json();
+          randomFacts.push(data.text);
+        }
+
+        randomFacts.forEach((fact, index) => {
+          document.getElementById(factIds[index]).innerText = fact;
+        });
+      } catch (error) {
+        console.error("Error loading random facts:", error);
+        factIds.forEach(id => {
+          document.getElementById(id).innerText = "Failed to load fact. Please try again later.";
+        });
+      }
+    }
+
+    loadTodayFact();
+    loadRandomFacts();
+  </script>
+
+</body>
+
+</html>
